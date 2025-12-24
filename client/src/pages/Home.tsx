@@ -92,7 +92,7 @@ export default function Home() {
           {/* Right: The Interpretation */}
           <div className="space-y-6">
             <h1 className="text-3xl md:text-4xl font-extrabold leading-tight text-gray-900">
-              You're <span className="bg-yellow-200 px-2">One Crisis Away</span> From An Empty Pantry.
+              You're <span className="bg-yellow-200 px-2" style={{backgroundColor: '#ffdd00'}}>One Crisis Away</span> From An Empty Pantry.
             </h1>
             <p className="text-xl md:text-2xl text-gray-700 leading-relaxed">
               Based on your location and household size, you are currently dependent on a supply chain that is showing <strong>critical signs of failure</strong>.
