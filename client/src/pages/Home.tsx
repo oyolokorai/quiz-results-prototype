@@ -205,6 +205,16 @@ export default function Home() {
                   Your information is 100% secure. We hate spam.
                 </p>
               </div>
+
+              {/* AUTHORITY BAR */}
+              <div className="mt-8 text-center">
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Research Data Compiled From:</p>
+                <img 
+                  src="/images/authority-bar.png" 
+                  alt="Research Data Sources" 
+                  className="h-8 md:h-10 mx-auto opacity-60 grayscale hover:grayscale-0 transition-all duration-500"
+                />
+              </div>
             </div>
           </div>
         </div>
