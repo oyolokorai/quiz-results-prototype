@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { AlertTriangle, Check, ChevronDown, Clock, Lock, Shield, Star, Unlock } from "lucide-react";
+import { AlertTriangle, Check, ChevronDown, Clock, Lock, Share2, Shield, Star, Unlock } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function Home() {
@@ -118,13 +118,36 @@ export default function Home() {
           
           <div className="p-8 md:p-12">
             {/* Economic Timeline Hero */}
-            <div className="mb-12 relative group">
+            <div className="mb-8 relative group">
                <div className="absolute -inset-1 bg-gradient-to-r from-green-400 to-emerald-600 rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
                <img 
                  src="/images/economic-timeline.png" 
                  alt="Your 90-Day Economic Timeline" 
                  className="relative w-full rounded-xl shadow-2xl transform transition duration-500 hover:scale-[1.01]"
                />
+            </div>
+
+            {/* Share Button */}
+            <div className="mb-12 flex justify-center">
+              <button 
+                onClick={() => {
+                  const shareData = {
+                    title: 'My Food Independence Timeline',
+                    text: 'I just got my custom food security plan. I\'m starting my 90-day timeline to food independence! Check your score here:',
+                    url: window.location.href
+                  };
+                  if (navigator.share) {
+                    navigator.share(shareData).catch(console.error);
+                  } else {
+                    navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+                    alert('Link copied to clipboard!');
+                  }
+                }}
+                className="flex items-center gap-2 text-green-600 font-bold hover:text-green-700 transition-colors bg-green-50 px-4 py-2 rounded-full border border-green-200 hover:bg-green-100"
+              >
+                <Share2 className="w-4 h-4" />
+                Share My Timeline
+              </button>
             </div>
 
             <div className="grid md:grid-cols-1 gap-12 items-center max-w-3xl mx-auto text-center">
