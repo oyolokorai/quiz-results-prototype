@@ -117,16 +117,28 @@ export default function Home() {
           </div>
           
           <div className="p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
-            {/* Product Image */}
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-green-400 to-emerald-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-              <img 
-                src="/images/loomunaty-mockup.png" 
-                alt="The Loomunaty Method Mini-Guide" 
-                className="relative rounded-lg shadow-2xl transform transition duration-500 hover:scale-105"
-              />
-              <div className="absolute -bottom-6 -right-6 bg-yellow-400 text-gray-900 font-bold py-2 px-4 rounded-full shadow-lg transform rotate-3 border-2 border-white">
-                FREE TODAY!
+            {/* Product Image & Cycle Visual */}
+            <div className="space-y-8">
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-green-400 to-emerald-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <img 
+                  src="/images/loomunaty-mockup.png" 
+                  alt="The Loomunaty Method Mini-Guide" 
+                  className="relative rounded-lg shadow-2xl transform transition duration-500 hover:scale-105"
+                />
+                <div className="absolute -bottom-6 -right-6 bg-yellow-400 text-gray-900 font-bold py-2 px-4 rounded-full shadow-lg transform rotate-3 border-2 border-white">
+                  FREE TODAY!
+                </div>
+              </div>
+              
+              {/* Cycle of Abundance Infographic */}
+              <div className="bg-white p-4 rounded-xl shadow-inner border border-gray-100">
+                <p className="text-center font-bold text-gray-500 mb-2 text-sm uppercase tracking-wide">Your Easy Journey</p>
+                <img 
+                  src="/images/cycle-of-abundance.png" 
+                  alt="The Cycle of Abundance" 
+                  className="w-full rounded-lg"
+                />
               </div>
             </div>
 
