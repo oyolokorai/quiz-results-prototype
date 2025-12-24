@@ -248,7 +248,7 @@ export default function Home() {
         <div className="text-center bg-gray-900 text-white rounded-2xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('/images/hero-bg.jpg')] bg-cover bg-center"></div>
           <div className="relative z-10">
-            <h2 className="text-3xl font-bold mb-4">Don't Wait Until The Shelves Are Empty</h2>
+            <h2 className="text-3xl font-bold mb-4">Don't Wait Until It's Too Late</h2>
             <p className="text-gray-300 mb-8 max-w-xl mx-auto">
               This guide is free for a limited time. Secure your family's food independence today.
             </p>
