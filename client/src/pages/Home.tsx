@@ -37,7 +37,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
+    <div className="min-h-screen bg-gray-50 font-sans text-gray-900 text-lg md:text-xl">
       {/* Sticky Urgent Header */}
       <div className="sticky top-0 z-50 bg-red-600 text-white py-2 px-4 text-center font-bold shadow-md animate-pulse">
         <div className="container flex items-center justify-center gap-2 text-sm md:text-base">
@@ -94,10 +94,10 @@ export default function Home() {
             <h1 className="text-3xl md:text-4xl font-extrabold leading-tight text-gray-900">
               You're <span className="bg-yellow-200 px-2">One Crisis Away</span> From An Empty Pantry.
             </h1>
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed">
               Based on your location and household size, you are currently dependent on a supply chain that is showing <strong>critical signs of failure</strong>.
             </p>
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed">
               But there is good news. Because you caught this early, you can fix it in less than 4 feet of space.
             </p>
             <div className="flex items-center gap-2 text-green-600 font-bold">
@@ -121,8 +121,8 @@ export default function Home() {
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-green-400 to-emerald-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
               <img 
-                src="/images/guide-mockup.png" 
-                alt="The 4-Foot Farm Blueprint" 
+                src="/images/loomunaty-mockup.png" 
+                alt="The Loomunaty Method Mini-Guide" 
                 className="relative rounded-lg shadow-2xl transform transition duration-500 hover:scale-105"
               />
               <div className="absolute -bottom-6 -right-6 bg-yellow-400 text-gray-900 font-bold py-2 px-4 rounded-full shadow-lg transform rotate-3 border-2 border-white">
@@ -132,21 +132,22 @@ export default function Home() {
 
             {/* The Offer Copy */}
             <div>
-              <h3 className="text-2xl font-bold mb-2 text-gray-900">The 4-Foot Farm Blueprint</h3>
-              <p className="text-green-600 font-semibold mb-6">Mini-Guide Edition (Retail: $27.00)</p>
+              <h3 className="text-3xl font-extrabold mb-2 text-gray-900">The Loomunaty Method</h3>
+              <p className="text-green-600 font-bold text-xl mb-8">Official Mini-Guide (Retail: $27.00)</p>
               
-              <ul className="space-y-4 mb-8">
+              <ul className="space-y-6 mb-10">
                 {[
-                  "The 'Loomunaty Method'—so simple a 75-year-old can do it",
-                  "Works in ANY climate—hot, cold, wet, dry... even indoors!",
-                  "Setup costs $20 or less (possibly FREE)",
-                  "Start seeing savings in 30 days or less"
+                  "So simple a 75-year-old can do it (even if you've killed a cactus!)",
+                  "Climate Proof: Works in hot, cold, wet, or dry conditions.",
+                  "Cheap to start: Setup for under $20 (or free with what you have).",
+                  "Fast Results: First harvest in as little as 2 weeks.",
+                  "Big Impact: Slash your food bill by 20% within 60 days!"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <div className="mt-1 bg-green-100 rounded-full p-1 flex-shrink-0">
-                      <Check className="w-4 h-4 text-green-600" />
+                  <li key={i} className="flex items-start gap-4">
+                    <div className="mt-1 bg-green-100 rounded-full p-2 flex-shrink-0">
+                      <Check className="w-6 h-6 text-green-700 stroke-[3]" />
                     </div>
-                    <span className="text-gray-700 font-medium">{item}</span>
+                    <span className="text-gray-800 font-bold text-xl leading-snug">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -158,14 +159,14 @@ export default function Home() {
                   <input 
                     type="email" 
                     placeholder="Enter your best email address..." 
-                    className="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all text-lg"
+                    className="w-full p-6 border-4 border-gray-300 rounded-xl focus:border-green-500 focus:ring-4 focus:ring-green-200 outline-none transition-all text-2xl font-medium placeholder:text-gray-400"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
                   <Button 
                     type="submit" 
-                    className="w-full bg-green-500 hover:bg-green-600 text-white font-bold text-xl py-6 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
+                    className="w-full bg-green-500 hover:bg-green-600 text-white font-extrabold text-2xl md:text-3xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mt-4"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
