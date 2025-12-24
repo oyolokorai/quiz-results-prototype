@@ -91,6 +91,16 @@ export default function LandingPage() {
           <span className="flex items-center gap-1"><Users className="w-3 h-3" /> 500k+ Taken</span>
         </div>
 
+        {/* AUTHORITY BAR */}
+        <div className="mb-10 text-center">
+          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Research Data Compiled From:</p>
+          <img 
+            src="/images/authority-bar.png" 
+            alt="Research Data Sources" 
+            className="h-6 md:h-8 mx-auto opacity-50 grayscale hover:grayscale-0 transition-all duration-500"
+          />
+        </div>
+
         {/* SOCIAL PROOF - Compact Card */}
         <Card className="bg-gray-50 border-none shadow-inner w-full">
           <CardContent className="p-4 flex items-start gap-3">
