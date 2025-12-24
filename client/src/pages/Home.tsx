@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 export default function Home() {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(900); // 15 minutes
+  const [timeLeft, setTimeLeft] = useState(331); // 5 minutes 31 seconds
   const [score, setScore] = useState(0);
   
   // Simulate score animation
@@ -39,10 +39,10 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-900 text-lg md:text-xl">
       {/* Sticky Urgent Header */}
-      <div className="sticky top-0 z-50 bg-red-600 text-white py-2 px-4 text-center font-bold shadow-md animate-pulse">
+      <div className="sticky top-0 z-50 bg-green-600 text-white py-2 px-4 text-center font-bold shadow-md animate-pulse">
         <div className="container flex items-center justify-center gap-2 text-sm md:text-base">
           <Clock className="w-4 h-4" />
-          <span>URGENT: Your custom plan expires in {formatTime(timeLeft)}</span>
+          <span>GOOD NEWS: Your FREE custom plan Is Available for The Next {formatTime(timeLeft)}</span>
         </div>
       </div>
 
