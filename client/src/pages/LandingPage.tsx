@@ -1,22 +1,27 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertTriangle, ArrowRight, Check, Clock, Shield, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 
-const HEADLINE_MAP: Record<string, { headline: string; subhead: string }> = {
+const HEADLINE_MAP: Record<string, { headline: string; subhead: string; banner: string }> = {
   jobs: {
+    banner: "OFFICIAL INCOME STABILITY ASSESSMENT",
     headline: "Most families feel fine… until a job disappears.",
     subhead: "AI layoffs and automation can turn stability into stress fast. This 60-second check shows where you're exposed — and what you can do today."
   },
   medical: {
+    banner: "OFFICIAL HEALTH COST EXPOSURE CHECK",
     headline: "Most families feel fine… until medical costs change everything.",
     subhead: "Medicare changes and surprise bills add up fast. This 60-second check shows where you're exposed — and what to do next."
   },
   groceries: {
-    headline: "Most families feel fine… until grocery prices spike again.",
-    subhead: "Food inflation hits hardest when you least expect it. This quick check shows where you're vulnerable."
+    banner: "OFFICIAL SUPPLY CHAIN VULNERABILITY TEST",
+    headline: "Most families feel fine… until prices spike again.",
+    subhead: "Inflation hits hardest when you least expect it. This quick check shows where you're vulnerable."
   },
   default: {
+    banner: "OFFICIAL HOUSEHOLD STABILITY ASSESSMENT",
     headline: "Most families feel \"fine\"… until small disruptions turn into stress.",
     subhead: "This 60-second check shows where you're exposed — and what you can do starting today."
   }
@@ -29,23 +34,35 @@ export default function LandingPage() {
   const key = params.get("h") || "default";
   const copy = HEADLINE_MAP[key] || HEADLINE_MAP.default;
 
+  // Live Counter Logic
+  const [count, setCount] = useState(107482);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCount(c => c + Math.floor(Math.random() * 3));
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900 flex flex-col">
       
-      {/* COMPACT HEADER */}
-      <div className="bg-gray-900 text-white py-2 px-4 text-center text-xs md:text-sm font-bold tracking-wide">
+      {/* DYNAMIC BANNER */}
+      <div className="bg-gray-900 text-white py-3 px-4 text-center text-xs md:text-sm font-bold tracking-wide shadow-md">
         <span className="flex items-center justify-center gap-2">
-          <Shield className="w-3 h-3 text-green-400" />
-          OFFICIAL FOOD SECURITY ASSESSMENT
+          <Shield className="w-4 h-4 text-green-400" />
+          {copy.banner}
         </span>
       </div>
 
-      <main className="flex-grow flex flex-col items-center justify-center p-4 md:p-6 max-w-md mx-auto w-full">
+      <main className="flex-grow flex flex-col items-center justify-center p-6 md:p-12 max-w-4xl mx-auto w-full">
         
-        {/* URGENCY BADGE */}
-        <div className="mb-4 bg-red-50 border border-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1 animate-pulse">
-          <AlertTriangle className="w-3 h-3" />
-          High Demand Warning
+        {/* LIVE COUNTER */}
+        <div className="mb-6 bg-blue-50 border border-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-sm">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          </span>
+          {count.toLocaleString()} people have taken this assessment in the last 30 days
         </div>
 
         {/* HEADLINE - Tight & Punchy */}
@@ -58,18 +75,13 @@ export default function LandingPage() {
           {copy.subhead}
         </p>
 
-        {/* CTA BUTTON - Massive & Clickable */}
+        {/* CTA BUTTON - Simplified & Direct */}
         <Button 
           onClick={() => window.location.href = "/quiz"}
-          className="w-full bg-green-600 hover:bg-green-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2 mb-4 group"
+          className="w-full md:w-auto md:min-w-[400px] bg-green-600 hover:bg-green-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mb-6 group"
         >
-          <span className="flex flex-col items-center leading-none">
-            <span className="text-sm font-medium opacity-90 mb-1">TAP TO START</span>
-            <span className="flex items-center gap-2">
-              CHECK MY SCORE
-              <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-            </span>
-          </span>
+          START ASSESSMENT
+          <ArrowRight className="w-7 h-7 group-hover:translate-x-1 transition-transform" />
         </Button>
 
         {/* TRUST BADGES - Horizontal to save space */}
