@@ -82,8 +82,8 @@ export default function Home() {
               <div className="bg-red-50 border border-red-100 rounded-lg p-4 text-left flex gap-3">
                 <AlertTriangle className="w-6 h-6 text-red-500 flex-shrink-0" />
                 <div>
-                  <p className="font-bold text-red-700 text-sm">CRITICAL ALERT</p>
-                  <p className="text-sm text-red-600 leading-tight">Your answers indicate your household is highly exposed to upcoming food supply disruptions.</p>
+                  <p className="font-bold text-black text-lg mb-1">CRITICAL ALERT</p>
+                  <p className="text-black text-xl leading-tight font-medium">Your answers indicate your household is highly exposed to upcoming food supply disruptions.</p>
                 </div>
               </div>
             </CardContent>
