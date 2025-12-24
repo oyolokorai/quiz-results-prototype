@@ -18,9 +18,15 @@
     - [x] **Live Counter**: Start at 107k+, tick up dynamically
     - [x] **CTA Cleanup**: Simplify button text
 
-- [ ] **Refinements (Round 3)**
-    - [ ] **Authority Bar**: Add "Research Data Compiled From" section
-    - [ ] **Asset Generation**: Create grayscale logo strip
+- [x] **Refinements (Round 3)**
+    - [x] **Authority Bar**: Add "Research Data Compiled From" section
+    - [x] **Asset Generation**: Create grayscale logo strip
+
+- [ ] **Readability & Mobile Optimization (Round 4)**
+    - [ ] **Headline**: Increase line-height, slightly reduce size on mobile to prevent cramping
+    - [ ] **Subhead**: Darken text color and increase weight for better contrast
+    - [ ] **Authority Bar**: Make label darker/larger, increase logo size significantly, remove low opacity
+    - [ ] **Spacing**: Ensure elements breathe better without pushing CTA too far down
 
 - [ ] **Implementation**
     - [ ] Port code to `QuizLanding.jsx`

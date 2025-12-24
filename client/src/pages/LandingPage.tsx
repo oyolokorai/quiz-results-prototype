@@ -66,12 +66,12 @@ export default function LandingPage() {
         </div>
 
         {/* HEADLINE - Tight & Punchy */}
-        <h1 className="text-4xl md:text-5xl font-extrabold text-center leading-[0.95] tracking-tight mb-4 text-gray-900">
+        <h1 className="text-3xl md:text-5xl font-extrabold text-center leading-tight md:leading-[0.95] tracking-tight mb-4 text-gray-900">
           {copy.headline}
         </h1>
 
         {/* SUBHEAD - Agitate Pain */}
-        <p className="text-lg text-gray-600 text-center leading-snug mb-6">
+        <p className="text-lg text-gray-800 font-medium text-center leading-snug mb-8">
           {copy.subhead}
         </p>
 
@@ -93,11 +93,11 @@ export default function LandingPage() {
 
         {/* AUTHORITY BAR */}
         <div className="mb-10 text-center">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Research Data Compiled From:</p>
+          <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Research Data Compiled From:</p>
           <img 
             src="/images/authority-bar.png" 
             alt="Research Data Sources" 
-            className="h-6 md:h-8 mx-auto opacity-50 grayscale hover:grayscale-0 transition-all duration-500"
+            className="h-10 md:h-12 mx-auto grayscale hover:grayscale-0 transition-all duration-500"
           />
         </div>
 
