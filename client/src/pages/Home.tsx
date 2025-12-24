@@ -1,24 +1,280 @@
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { Card, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { AlertTriangle, Check, ChevronDown, Clock, Lock, Shield, Star, Unlock } from "lucide-react";
+import { useEffect, useState } from "react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(900); // 15 minutes
+  const [score, setScore] = useState(0);
+  
+  // Simulate score animation
+  useEffect(() => {
+    const timer = setTimeout(() => setScore(78), 500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Countdown timer
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setTimeout(() => setIsSubmitting(false), 2000);
+  };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
+      {/* Sticky Urgent Header */}
+      <div className="sticky top-0 z-50 bg-red-600 text-white py-2 px-4 text-center font-bold shadow-md animate-pulse">
+        <div className="container flex items-center justify-center gap-2 text-sm md:text-base">
+          <Clock className="w-4 h-4" />
+          <span>URGENT: Your custom plan expires in {formatTime(timeLeft)}</span>
+        </div>
+      </div>
+
+      <main className="container max-w-4xl mx-auto px-4 py-8 md:py-12">
+        
+        {/* HERO SECTION: The Score & Diagnosis */}
+        <div className="grid md:grid-cols-2 gap-8 mb-12 items-center">
+          
+          {/* Left: The Vulnerability Score */}
+          <Card className="border-2 border-red-100 shadow-xl overflow-hidden relative">
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-500 via-yellow-500 to-red-500"></div>
+            <CardContent className="p-8 text-center">
+              <h2 className="text-gray-500 font-semibold uppercase tracking-wider text-sm mb-4">Your Vulnerability Score</h2>
+              
+              <div className="relative w-48 h-48 mx-auto mb-6 flex items-center justify-center">
+                {/* Circular Gauge Background */}
+                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="45" fill="none" stroke="#f3f4f6" strokeWidth="10" />
+                  <circle 
+                    cx="50" 
+                    cy="50" 
+                    r="45" 
+                    fill="none" 
+                    stroke="#ef4444" 
+                    strokeWidth="10" 
+                    strokeDasharray="283" 
+                    strokeDashoffset={283 - (283 * score / 100)} 
+                    className="transition-all duration-1000 ease-out"
+                  />
+                </svg>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="text-5xl font-extrabold text-gray-900">{score}%</span>
+                  <span className="text-red-500 font-bold text-sm mt-1">HIGH RISK</span>
+                </div>
+              </div>
+
+              <div className="bg-red-50 border border-red-100 rounded-lg p-4 text-left flex gap-3">
+                <AlertTriangle className="w-6 h-6 text-red-500 flex-shrink-0" />
+                <div>
+                  <p className="font-bold text-red-700 text-sm">CRITICAL ALERT</p>
+                  <p className="text-sm text-red-600 leading-tight">Your answers indicate your household is highly exposed to upcoming food supply disruptions.</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Right: The Interpretation */}
+          <div className="space-y-6">
+            <h1 className="text-3xl md:text-4xl font-extrabold leading-tight text-gray-900">
+              You're <span className="bg-yellow-200 px-2">One Crisis Away</span> From An Empty Pantry.
+            </h1>
+            <p className="text-lg text-gray-600 leading-relaxed">
+              Based on your location and household size, you are currently dependent on a supply chain that is showing <strong>critical signs of failure</strong>.
+            </p>
+            <p className="text-lg text-gray-600 leading-relaxed">
+              But there is good news. Because you caught this early, you can fix it in less than 4 feet of space.
+            </p>
+            <div className="flex items-center gap-2 text-green-600 font-bold">
+              <Check className="w-5 h-5 bg-green-100 rounded-full p-1" />
+              <span>Solution Identified: The Loomunaty Method</span>
+            </div>
+          </div>
+        </div>
+
+        {/* THE SOLUTION: Product Reveal */}
+        <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden mb-16">
+          <div className="bg-gray-900 text-white p-4 text-center">
+            <p className="font-bold flex items-center justify-center gap-2">
+              <Unlock className="w-4 h-4 text-green-400" />
+              RECOMMENDED SOLUTION UNLOCKED
+            </p>
+          </div>
+          
+          <div className="p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center">
+            {/* Product Image */}
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-green-400 to-emerald-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+              <img 
+                src="/images/guide-mockup.png" 
+                alt="The 4-Foot Farm Blueprint" 
+                className="relative rounded-lg shadow-2xl transform transition duration-500 hover:scale-105"
+              />
+              <div className="absolute -bottom-6 -right-6 bg-yellow-400 text-gray-900 font-bold py-2 px-4 rounded-full shadow-lg transform rotate-3 border-2 border-white">
+                FREE TODAY!
+              </div>
+            </div>
+
+            {/* The Offer Copy */}
+            <div>
+              <h3 className="text-2xl font-bold mb-2 text-gray-900">The 4-Foot Farm Blueprint</h3>
+              <p className="text-green-600 font-semibold mb-6">Mini-Guide Edition (Retail: $27.00)</p>
+              
+              <ul className="space-y-4 mb-8">
+                {[
+                  "The 'Loomunaty Method'—so simple a 75-year-old can do it",
+                  "Works in ANY climate—hot, cold, wet, dry... even indoors!",
+                  "Setup costs $20 or less (possibly FREE)",
+                  "Start seeing savings in 30 days or less"
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <div className="mt-1 bg-green-100 rounded-full p-1 flex-shrink-0">
+                      <Check className="w-4 h-4 text-green-600" />
+                    </div>
+                    <span className="text-gray-700 font-medium">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* OPTIN FORM */}
+              <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                <p className="text-center font-bold text-gray-800 mb-4">Where should we send your free guide?</p>
+                <form onSubmit={handleSubmit} className="space-y-3">
+                  <input 
+                    type="email" 
+                    placeholder="Enter your best email address..." 
+                    className="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all text-lg"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-green-500 hover:bg-green-600 text-white font-bold text-xl py-6 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      "Sending..."
+                    ) : (
+                      <>
+                        👆 TAP HERE TO UNLOCK
+                        <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
+                      </>
+                    )}
+                  </Button>
+                </form>
+                <p className="text-xs text-center text-gray-500 mt-3 flex items-center justify-center gap-1">
+                  <Lock className="w-3 h-3" />
+                  Your information is 100% secure. We hate spam.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* SOCIAL PROOF SECTION */}
+        <div className="text-center mb-16">
+          <h3 className="text-xl font-bold text-gray-900 mb-8">Join 500,000+ Families Who Are Already Prepared</h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                img: "/images/testimonial-1.jpg",
+                quote: "I never thought I could grow anything. Now I save $200/month!",
+                name: "Sarah M., Ohio"
+              },
+              {
+                img: "/images/testimonial-2.jpg",
+                quote: "My knees can't handle a big garden anymore. This is perfect.",
+                name: "Robert T., Arizona"
+              },
+              {
+                img: "/images/testimonial-3.jpg",
+                quote: "We set this up on our apartment balcony. Fresh salad every night!",
+                name: "The Chen Family, NYC"
+              }
+            ].map((t, i) => (
+              <Card key={i} className="border-none shadow-md bg-white">
+                <CardContent className="p-6">
+                  <div className="flex justify-center mb-4">
+                    {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 text-yellow-400 fill-current" />)}
+                  </div>
+                  <p className="text-gray-600 italic mb-4">"{t.quote}"</p>
+                  <div className="flex items-center justify-center gap-3">
+                    <img src={t.img} alt={t.name} className="w-10 h-10 rounded-full object-cover" />
+                    <span className="font-bold text-sm text-gray-900">{t.name}</span>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* FAQ / OBJECTION HANDLING */}
+        <div className="max-w-2xl mx-auto mb-16">
+          <h3 className="text-2xl font-bold text-center mb-8">Frequently Asked Questions</h3>
+          <div className="space-y-4">
+            {[
+              { q: "Do I need a backyard?", a: "No! This system is designed specifically for small spaces like balconies, patios, or even indoors." },
+              { q: "Is it expensive to start?", a: "Most people start for under $20 using materials they can find at any hardware store." },
+              { q: "How much time does it take?", a: "Once set up, it takes less than 10 minutes a week to maintain." }
+            ].map((faq, i) => (
+              <div key={i} className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
+                <h4 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                  <span className="bg-green-100 text-green-700 w-6 h-6 rounded-full flex items-center justify-center text-xs">Q</span>
+                  {faq.q}
+                </h4>
+                <p className="text-gray-600 ml-8">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* FINAL CTA */}
+        <div className="text-center bg-gray-900 text-white rounded-2xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('/images/hero-bg.jpg')] bg-cover bg-center"></div>
+          <div className="relative z-10">
+            <h2 className="text-3xl font-bold mb-4">Don't Wait Until The Shelves Are Empty</h2>
+            <p className="text-gray-300 mb-8 max-w-xl mx-auto">
+              This guide is free for a limited time. Secure your family's food independence today.
+            </p>
+            <Button 
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="bg-green-500 hover:bg-green-600 text-white font-bold text-xl py-6 px-12 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all"
+            >
+              Get My Free Blueprint Now
+            </Button>
+            <div className="mt-6 flex items-center justify-center gap-4 text-sm text-gray-400">
+              <span className="flex items-center gap-1"><Shield className="w-4 h-4" /> SSL Secure</span>
+              <span className="flex items-center gap-1"><Check className="w-4 h-4" /> Instant Download</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <footer className="mt-16 text-center text-gray-400 text-sm pb-8">
+          <p>&copy; 2025 Gravitational Media Partners LLC. All rights reserved.</p>
+          <div className="flex justify-center gap-4 mt-4">
+            <a href="#" className="hover:text-gray-600">Privacy Policy</a>
+            <a href="#" className="hover:text-gray-600">Terms of Service</a>
+            <a href="#" className="hover:text-gray-600">Contact</a>
+          </div>
+        </footer>
+
       </main>
     </div>
   );
