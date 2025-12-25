@@ -85,17 +85,17 @@ export default function LandingPage() {
         </div>
 
         {/* AUTHORITY BAR */}
-        <div className="mb-10 text-center w-full">
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Research Data Compiled From:</p>
+        <div className="mb-12 text-center w-full">
+          <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Research Data Compiled From:</p>
           <img 
-            src="/images/authority-bar.png" 
-            alt="Research Data Sources" 
-            className="w-full max-w-2xl mx-auto grayscale hover:grayscale-0 transition-all duration-500"
+            src="/images/authority-bar-real.png" 
+            alt="FEMA, USDA, World Economic Forum" 
+            className="w-full max-w-xl mx-auto opacity-80 hover:opacity-100 transition-all duration-500"
           />
         </div>
 
         {/* SOCIAL PROOF - Compact Card */}
-        <Card className="bg-gray-50 border-none shadow-inner w-full">
+        <Card className="bg-gray-50 border-none shadow-inner w-full mb-8">
           <CardContent className="p-4 flex items-start gap-3">
             <img src="/images/testimonial-1.jpg" alt="User" className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm" />
             <div>
@@ -112,9 +112,19 @@ export default function LandingPage() {
 
       </main>
 
-      {/* FOOTER - Minimal */}
-      <footer className="py-4 text-center text-[10px] text-gray-400">
-        &copy; 2025 4-Foot Farm Blueprint. All rights reserved.
+      {/* UNIFIED FOOTER */}
+      <footer className="bg-gray-50 border-t border-gray-100 py-8 mt-auto">
+        <div className="container mx-auto px-4 text-center">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-8 text-xs text-gray-500 font-medium mb-4">
+            <a href="#" className="hover:text-gray-900 transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-gray-900 transition-colors">Terms of Service</a>
+            <a href="#" className="hover:text-gray-900 transition-colors">Disclaimer</a>
+            <a href="#" className="hover:text-gray-900 transition-colors">Contact Support</a>
+          </div>
+          <p className="text-[10px] text-gray-400 leading-relaxed max-w-2xl mx-auto">
+            &copy; 2025 4-Foot Farm Blueprint. All rights reserved. This site is not a part of the Facebook website or Facebook Inc. Additionally, This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.
+          </p>
+        </div>
       </footer>
     </div>
   );

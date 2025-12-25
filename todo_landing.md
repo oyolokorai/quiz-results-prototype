@@ -36,12 +36,18 @@
     - [x] **Results Page Body**: Agitate the pain of being dependent on a failing system.
     - [x] **Results Page CTA**: "Unlock Solution" -> "SECURE MY SUPPLY CHAIN NOW"
 
-- [ ] **Final Refinements (User Feedback)**
-    - [ ] **Top Banner**: Move "107,484 people..." counter to the very top (replace black bar)
-    - [ ] **Headline**: Convert to Title Case. Add yellow highlight/bold/italic to impact words.
-    - [ ] **CTA Button**: Change text to "TAP HERE TO CHECK YOUR SCORE" (add finger emoji?)
-    - [ ] **Authority Bar**: Make logos HUGE and span full width.
-    - [ ] **Layout**: Declutter to reduce "busyness".
+- [x] **Final Refinements (User Feedback)**
+    - [x] **Top Banner**: Move "107,484 people..." counter to the very top (replace black bar)
+    - [x] **Headline**: Convert to Title Case. Add yellow highlight/bold/italic to impact words.
+    - [x] **CTA Button**: Change text to "TAP HERE TO CHECK YOUR SCORE" (add finger emoji?)
+    - [x] **Authority Bar**: Make logos HUGE and span full width.
+    - [x] **Layout**: Declutter to reduce "busyness".
+
+- [ ] **Real Logos & Unified Footer**
+    - [ ] **Logos**: Find and download real logos (FEMA, USDA, WEF, etc.)
+    - [ ] **Logo Strip**: Create a new composite image with real logos in grayscale
+    - [ ] **Footer**: Build standard footer with Privacy, Terms, Contact links
+    - [ ] **Upload**: Ensure assets are in the correct public folder
 
 - [ ] **Implementation**
     - [ ] Port code to \`QuizLanding.jsx\`
