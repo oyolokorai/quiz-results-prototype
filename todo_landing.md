@@ -28,13 +28,20 @@
     - [x] **Authority Bar**: Make label darker/larger, increase logo size significantly, remove low opacity
     - [x] **Spacing**: Ensure elements breathe better without pushing CTA too far down
 
-- [ ] **Copywriting Overhaul (God Mode)**
-    - [ ] **Landing Page Headline**: Change "Stress" to "Crisis", "Disruptions" to "Catastrophe" (or similar high-impact words)
-    - [ ] **Landing Page Subhead**: Focus on "Unprotected" vs "Exposed". Make it personal.
-    - [ ] **CTA Button**: Change "Start Assessment" to "CHECK MY SURVIVAL SCORE" (High urgency)
-    - [ ] **Results Page Headline**: "One Crisis Away From An Empty Pantry" -> "Your Household Is At Critical Risk"
-    - [ ] **Results Page Body**: Agitate the pain of being dependent on a failing system.
-    - [ ] **Results Page CTA**: "Unlock Solution" -> "SECURE MY SUPPLY CHAIN NOW"
+- [x] **Copywriting Overhaul (God Mode)**
+    - [x] **Landing Page Headline**: Change "Stress" to "Crisis", "Disruptions" to "Catastrophe" (or similar high-impact words)
+    - [x] **Landing Page Subhead**: Focus on "Unprotected" vs "Exposed". Make it personal.
+    - [x] **CTA Button**: Change "Start Assessment" to "CHECK MY SURVIVAL SCORE" (High urgency)
+    - [x] **Results Page Headline**: "One Crisis Away From An Empty Pantry" -> "Your Household Is At Critical Risk"
+    - [x] **Results Page Body**: Agitate the pain of being dependent on a failing system.
+    - [x] **Results Page CTA**: "Unlock Solution" -> "SECURE MY SUPPLY CHAIN NOW"
+
+- [ ] **Final Refinements (User Feedback)**
+    - [ ] **Top Banner**: Move "107,484 people..." counter to the very top (replace black bar)
+    - [ ] **Headline**: Convert to Title Case. Add yellow highlight/bold/italic to impact words.
+    - [ ] **CTA Button**: Change text to "TAP HERE TO CHECK YOUR SCORE" (add finger emoji?)
+    - [ ] **Authority Bar**: Make logos HUGE and span full width.
+    - [ ] **Layout**: Declutter to reduce "busyness".
 
 - [ ] **Implementation**
     - [ ] Port code to \`QuizLanding.jsx\`

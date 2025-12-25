@@ -4,25 +4,25 @@ import { AlertTriangle, ArrowRight, Check, Clock, Shield, Users } from "lucide-r
 import { useEffect, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 
-const HEADLINE_MAP: Record<string, { headline: string; subhead: string; banner: string }> = {
+const HEADLINE_MAP: Record<string, { headline: React.ReactNode; subhead: string; banner: string }> = {
   jobs: {
     banner: "OFFICIAL INCOME STABILITY ASSESSMENT",
-    headline: "Most families feel safe… until the paycheck stops.",
+    headline: <>Most Families Feel Safe… Until The <span className="bg-yellow-200 px-1">Paycheck Stops.</span></>,
     subhead: "AI layoffs and automation don't just cause stress—they cause collapse. This 60-second check reveals your household's true survival timeline."
   },
   medical: {
     banner: "OFFICIAL HEALTH COST EXPOSURE CHECK",
-    headline: "Most families feel safe… until one diagnosis bankrupts them.",
+    headline: <>Most Families Feel Safe… Until One <span className="bg-yellow-200 px-1">Diagnosis Bankrupts Them.</span></>,
     subhead: "The system is rigged to drain your savings. This 60-second check reveals exactly how vulnerable your household is right now."
   },
   groceries: {
     banner: "OFFICIAL SUPPLY CHAIN VULNERABILITY TEST",
-    headline: "Most families feel safe… until the shelves go empty.",
+    headline: <>Most Families Feel Safe… Until The <span className="bg-yellow-200 px-1">Shelves Go Empty.</span></>,
     subhead: "Inflation is just the warning shot. The real crisis is scarcity. This 60-second check reveals if your household is prepared to survive."
   },
   default: {
     banner: "OFFICIAL HOUSEHOLD STABILITY ASSESSMENT",
-    headline: "Most families feel \"safe\"… until the system breaks.",
+    headline: <>Most Families Feel "Safe"… Until The <span className="bg-yellow-200 px-1">System Breaks.</span></>,
     subhead: "You are likely far more vulnerable than you think. This 60-second check reveals your household's true survival score."
   }
 };
@@ -46,24 +46,18 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900 flex flex-col">
       
-      {/* DYNAMIC BANNER */}
-      <div className="bg-gray-900 text-white py-3 px-4 text-center text-xs md:text-sm font-bold tracking-wide shadow-md">
+      {/* DYNAMIC BANNER - Replaced with Live Counter */}
+      <div className="bg-blue-50 border-b border-blue-100 text-blue-900 py-2 px-4 text-center text-xs md:text-sm font-bold tracking-wide shadow-sm">
         <span className="flex items-center justify-center gap-2">
-          <Shield className="w-4 h-4 text-green-400" />
-          {copy.banner}
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-600"></span>
+          </span>
+          {count.toLocaleString()} people have taken this assessment in the last 30 days
         </span>
       </div>
 
       <main className="flex-grow flex flex-col items-center justify-center p-6 md:p-12 max-w-4xl mx-auto w-full">
-        
-        {/* LIVE COUNTER */}
-        <div className="mb-6 bg-blue-50 border border-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-sm">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-          </span>
-          {count.toLocaleString()} people have taken this assessment in the last 30 days
-        </div>
 
         {/* HEADLINE - Tight & Punchy */}
         <h1 className="text-3xl md:text-5xl font-extrabold text-center leading-tight md:leading-[0.95] tracking-tight mb-4 text-gray-900">
@@ -80,8 +74,7 @@ export default function LandingPage() {
           onClick={() => window.location.href = "/quiz"}
           className="w-full md:w-auto md:min-w-[400px] bg-red-600 hover:bg-red-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mb-6 group"
         >
-          CHECK MY SURVIVAL SCORE
-          <ArrowRight className="w-7 h-7 group-hover:translate-x-1 transition-transform" />
+          TAP HERE TO CHECK YOUR SCORE 👆
         </Button>
 
         {/* TRUST BADGES - Horizontal to save space */}
@@ -92,12 +85,12 @@ export default function LandingPage() {
         </div>
 
         {/* AUTHORITY BAR */}
-        <div className="mb-10 text-center">
+        <div className="mb-10 text-center w-full">
           <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Research Data Compiled From:</p>
           <img 
             src="/images/authority-bar.png" 
             alt="Research Data Sources" 
-            className="h-10 md:h-12 mx-auto grayscale hover:grayscale-0 transition-all duration-500"
+            className="w-full max-w-2xl mx-auto grayscale hover:grayscale-0 transition-all duration-500"
           />
         </div>
 
