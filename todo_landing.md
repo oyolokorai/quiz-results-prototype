@@ -60,8 +60,11 @@
     - [x] **Top Banner**: Reduce text size to prevent 3-line wrap
     - [x] **Spacing**: Tighten vertical spacing on mobile
 
-- [ ] **Legal Compliance**
-    - [ ] **Disclaimer**: Add text below authority logos: "Not affiliated with..."
+- [x] **Legal Compliance**
+    - [x] **Disclaimer**: Add text below authority logos: "Not affiliated with..."
+
+- [ ] **Copy Refinements**
+    - [ ] **Testimonial**: Generalize to remove specific "water storage" reference. Focus on "blind spots".
 
 - [ ] **Implementation**
     - [ ] Port code to \`QuizLanding.jsx\`

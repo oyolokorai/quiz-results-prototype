@@ -117,7 +117,7 @@ export default function LandingPage() {
                 {[1,2,3,4,5].map(i => <StarIcon key={i} className="w-3 h-3 fill-current" />)}
               </div>
               <p className="text-sm text-gray-700 italic leading-tight">
-                "I thought I was ready. This quiz showed me a huge gap in my water storage. Fixed it immediately!"
+                "I honestly thought we were prepared. This assessment found three critical blind spots I never even considered. Better to know now than when it's too late."
               </p>
               <p className="text-xs text-gray-500 font-bold mt-1">- Sarah M., Ohio</p>
             </div>
