@@ -101,8 +101,11 @@ export default function LandingPage() {
           <img 
             src="/images/authority-bar-real.png" 
             alt="FEMA, USDA, World Economic Forum" 
-            className="w-full max-w-xl mx-auto opacity-80 hover:opacity-100 transition-all duration-500"
+            className="w-full max-w-xl mx-auto opacity-80 hover:opacity-100 transition-all duration-500 mb-2"
           />
+          <p className="text-[9px] text-gray-400 italic leading-tight max-w-lg mx-auto">
+            The organizations listed above are cited for research data purposes only. This site is not affiliated with, endorsed by, or sponsored by these entities.
+          </p>
         </div>
 
         {/* SOCIAL PROOF - Compact Card */}
