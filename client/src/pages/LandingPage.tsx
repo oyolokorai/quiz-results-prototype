@@ -69,13 +69,24 @@ export default function LandingPage() {
           {copy.subhead}
         </p>
 
-        {/* CTA BUTTON - Simplified & Direct */}
-        <Button 
-          onClick={() => window.location.href = "/quiz"}
-          className="w-full md:w-auto md:min-w-[400px] bg-red-600 hover:bg-red-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mb-6 group"
-        >
-          TAP HERE TO CHECK YOUR SCORE 👆
-        </Button>
+        {/* URGENCY BADGE */}
+        <div className="flex items-center justify-center gap-2 mb-3 animate-pulse">
+          <span className="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded border border-red-200 uppercase tracking-wider flex items-center gap-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
+            High Traffic Warning
+          </span>
+        </div>
+
+        {/* CTA BUTTON - Pulse Effect & Hypnotic */}
+        <div className="relative group w-full md:w-auto">
+          <div className="absolute -inset-1 bg-red-500 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
+          <Button 
+            onClick={() => window.location.href = "/quiz"}
+            className="relative w-full md:w-auto md:min-w-[400px] bg-red-600 hover:bg-red-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mb-6 group animate-[pulse_3s_ease-in-out_infinite]"
+          >
+            TAP HERE TO CHECK YOUR SCORE 👆
+          </Button>
+        </div>
 
         {/* TRUST BADGES - Horizontal to save space */}
         <div className="flex items-center justify-center gap-4 text-xs text-gray-500 font-medium mb-8">
@@ -112,17 +123,46 @@ export default function LandingPage() {
 
       </main>
 
-      {/* UNIFIED FOOTER */}
-      <footer className="bg-gray-50 border-t border-gray-100 py-8 mt-auto">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex flex-wrap justify-center gap-4 md:gap-8 text-xs text-gray-500 font-medium mb-4">
-            <a href="#" className="hover:text-gray-900 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-gray-900 transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-gray-900 transition-colors">Disclaimer</a>
-            <a href="#" className="hover:text-gray-900 transition-colors">Contact Support</a>
+      {/* EXACT REPLICATED FOOTER */}
+      <footer className="bg-white border-t border-gray-100 py-10 mt-auto text-center">
+        <div className="container mx-auto px-4 max-w-5xl">
+          
+          {/* Copyright Line */}
+          <p className="text-xs text-gray-500 mb-6">
+            &copy; 2025 Gravitational Media Partners LLC x Part of The Brain2 Project. All rights reserved.
+          </p>
+
+          {/* Main Links */}
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-green-600 font-medium mb-4">
+            <a href="#" className="hover:underline">Home</a>
+            <a href="#" className="hover:underline">Site References</a>
+            <a href="#" className="hover:underline">Support</a>
+            <a href="#" className="hover:underline">Contact</a>
           </div>
-          <p className="text-[10px] text-gray-400 leading-relaxed max-w-2xl mx-auto">
-            &copy; 2025 4-Foot Farm Blueprint. All rights reserved. This site is not a part of the Facebook website or Facebook Inc. Additionally, This site is NOT endorsed by Facebook in any way. FACEBOOK is a trademark of FACEBOOK, Inc.
+
+          {/* Legal Links */}
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-green-600 font-medium mb-8">
+            <a href="#" className="hover:underline">Privacy Policy</a>
+            <a href="#" className="hover:underline">Terms of Service</a>
+            <a href="#" className="hover:underline">Affiliate Disclaimer</a>
+            <a href="#" className="hover:underline">Earnings Disclaimer</a>
+          </div>
+
+          {/* Portfolio Sites */}
+          <div className="flex flex-wrap justify-center items-center gap-4 text-[10px] text-gray-400 mb-8 border-t border-b border-gray-50 py-4">
+            <span className="font-semibold text-gray-500">Portfolio sites:</span>
+            <a href="#" className="hover:text-green-600 transition-colors">Self Reliance Report</a>
+            <span className="text-gray-300">|</span>
+            <a href="#" className="hover:text-green-600 transition-colors">American Downfall</a>
+            <span className="text-gray-300">|</span>
+            <a href="#" className="hover:text-green-600 transition-colors">Seven Nutrition</a>
+            <span className="text-gray-300">|</span>
+            <a href="#" className="hover:text-green-600 transition-colors">Freedom Health Daily</a>
+          </div>
+
+          {/* Disclaimer Text */}
+          <p className="text-[10px] text-gray-400 leading-relaxed max-w-3xl mx-auto italic">
+            Results vary. Gardening outcomes depend on climate, effort, and Inputs. The chief editor of this website uses an alias.
           </p>
         </div>
       </footer>

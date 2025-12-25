@@ -43,11 +43,17 @@
     - [x] **Authority Bar**: Make logos HUGE and span full width.
     - [x] **Layout**: Declutter to reduce "busyness".
 
-- [ ] **Real Logos & Unified Footer**
-    - [ ] **Logos**: Find and download real logos (FEMA, USDA, WEF, etc.)
-    - [ ] **Logo Strip**: Create a new composite image with real logos in grayscale
-    - [ ] **Footer**: Build standard footer with Privacy, Terms, Contact links
-    - [ ] **Upload**: Ensure assets are in the correct public folder
+- [x] **Real Logos & Unified Footer**
+    - [x] **Logos**: Find and download real logos (FEMA, USDA, WEF, etc.)
+    - [x] **Logo Strip**: Create a new composite image with real logos in grayscale
+    - [x] **Footer**: Build standard footer with Privacy, Terms, Contact links
+    - [x] **Upload**: Ensure assets are in the correct public folder
+
+- [ ] **Exact Footer & Enhancements**
+    - [ ] **Fetch**: Get HTML/CSS of current homepage footer
+    - [ ] **Replicate**: Copy exact links, text, and layout to LandingPage.tsx
+    - [ ] **Pulse Effect**: Add CSS animation to CTA button
+    - [ ] **Urgency Badge**: Add "High Traffic" warning near CTA
 
 - [ ] **Implementation**
     - [ ] Port code to \`QuizLanding.jsx\`
