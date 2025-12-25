@@ -92,17 +92,17 @@ export default function Home() {
           {/* Right: The Interpretation */}
           <div className="space-y-6">
             <h1 className="text-3xl md:text-4xl font-extrabold leading-tight text-gray-900">
-              You're <span className="bg-yellow-200 px-2" style={{backgroundColor: '#ffdd00'}}>One Crisis Away</span> From An Empty Pantry.
+              Your Household Is At <span className="bg-red-100 text-red-600 px-2">CRITICAL RISK</span> of Collapse.
             </h1>
-            <p className="text-xl md:text-2xl text-gray-700 leading-relaxed">
-              Based on your location and household size, you are currently dependent on a supply chain that is showing <strong>critical signs of failure</strong>.
+            <p className="text-xl md:text-2xl text-gray-800 leading-relaxed font-medium">
+              Your answers confirm what you likely feared: <strong>You are completely unprotected</strong> against the coming supply chain failure.
             </p>
             <p className="text-xl md:text-2xl text-gray-700 leading-relaxed">
-              But there is good news. Because you caught this early, you can fix it in less than 4 feet of space.
+              When the trucks stop, your family stops eating. But you can secure your own supply chain today—in less than 4 feet of space.
             </p>
-            <div className="flex items-center gap-2 text-green-600 font-bold">
-              <Check className="w-5 h-5 bg-green-100 rounded-full p-1" />
-              <span>Solution Identified: The Loomunaty Method</span>
+            <div className="flex items-center gap-2 text-green-700 font-bold bg-green-50 p-3 rounded-lg border border-green-200">
+              <Check className="w-6 h-6 bg-green-600 text-white rounded-full p-1" />
+              <span>URGENT SOLUTION IDENTIFIED: The Loomunaty Method</span>
             </div>
           </div>
         </div>
@@ -191,11 +191,11 @@ export default function Home() {
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
-                      "Sending..."
+                      "Securing..."
                     ) : (
                       <>
-                        👆 TAP HERE TO UNLOCK
-                        <ChevronDown className="w-5 h-5 rotate-[-90deg]" />
+                        SECURE MY SUPPLY CHAIN NOW
+                        <ChevronDown className="w-6 h-6 rotate-[-90deg]" />
                       </>
                     )}
                   </Button>

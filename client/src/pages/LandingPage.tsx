@@ -7,23 +7,23 @@ import { useLocation, useSearch } from "wouter";
 const HEADLINE_MAP: Record<string, { headline: string; subhead: string; banner: string }> = {
   jobs: {
     banner: "OFFICIAL INCOME STABILITY ASSESSMENT",
-    headline: "Most families feel fine… until a job disappears.",
-    subhead: "AI layoffs and automation can turn stability into stress fast. This 60-second check shows where you're exposed — and what you can do today."
+    headline: "Most families feel safe… until the paycheck stops.",
+    subhead: "AI layoffs and automation don't just cause stress—they cause collapse. This 60-second check reveals your household's true survival timeline."
   },
   medical: {
     banner: "OFFICIAL HEALTH COST EXPOSURE CHECK",
-    headline: "Most families feel fine… until medical costs change everything.",
-    subhead: "Medicare changes and surprise bills add up fast. This 60-second check shows where you're exposed — and what to do next."
+    headline: "Most families feel safe… until one diagnosis bankrupts them.",
+    subhead: "The system is rigged to drain your savings. This 60-second check reveals exactly how vulnerable your household is right now."
   },
   groceries: {
     banner: "OFFICIAL SUPPLY CHAIN VULNERABILITY TEST",
-    headline: "Most families feel fine… until prices spike again.",
-    subhead: "Inflation hits hardest when you least expect it. This quick check shows where you're vulnerable."
+    headline: "Most families feel safe… until the shelves go empty.",
+    subhead: "Inflation is just the warning shot. The real crisis is scarcity. This 60-second check reveals if your household is prepared to survive."
   },
   default: {
     banner: "OFFICIAL HOUSEHOLD STABILITY ASSESSMENT",
-    headline: "Most families feel \"fine\"… until small disruptions turn into stress.",
-    subhead: "This 60-second check shows where you're exposed — and what you can do starting today."
+    headline: "Most families feel \"safe\"… until the system breaks.",
+    subhead: "You are likely far more vulnerable than you think. This 60-second check reveals your household's true survival score."
   }
 };
 
@@ -78,9 +78,9 @@ export default function LandingPage() {
         {/* CTA BUTTON - Simplified & Direct */}
         <Button 
           onClick={() => window.location.href = "/quiz"}
-          className="w-full md:w-auto md:min-w-[400px] bg-green-600 hover:bg-green-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mb-6 group"
+          className="w-full md:w-auto md:min-w-[400px] bg-red-600 hover:bg-red-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mb-6 group"
         >
-          START ASSESSMENT
+          CHECK MY SURVIVAL SCORE
           <ArrowRight className="w-7 h-7 group-hover:translate-x-1 transition-transform" />
         </Button>
 

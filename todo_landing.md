@@ -12,7 +12,7 @@
     - [x] **Dynamic Headline**: Support URL parameters for custom headlines
 
 - [x] **Refinements (Round 2)**
-    - [x] **Dynamic Banner**: Add `banner` field to `HEADLINE_MAP`
+    - [x] **Dynamic Banner**: Add \`banner\` field to \`HEADLINE_MAP\`
     - [x] **Blind Copy**: Remove "food" references (focus on "Stability/Exposure")
     - [x] **Desktop Layout**: Fix "skinny" look, use proper max-width
     - [x] **Live Counter**: Start at 107k+, tick up dynamically
@@ -22,12 +22,20 @@
     - [x] **Authority Bar**: Add "Research Data Compiled From" section
     - [x] **Asset Generation**: Create grayscale logo strip
 
-- [ ] **Readability & Mobile Optimization (Round 4)**
-    - [ ] **Headline**: Increase line-height, slightly reduce size on mobile to prevent cramping
-    - [ ] **Subhead**: Darken text color and increase weight for better contrast
-    - [ ] **Authority Bar**: Make label darker/larger, increase logo size significantly, remove low opacity
-    - [ ] **Spacing**: Ensure elements breathe better without pushing CTA too far down
+- [x] **Readability & Mobile Optimization (Round 4)**
+    - [x] **Headline**: Increase line-height, slightly reduce size on mobile to prevent cramping
+    - [x] **Subhead**: Darken text color and increase weight for better contrast
+    - [x] **Authority Bar**: Make label darker/larger, increase logo size significantly, remove low opacity
+    - [x] **Spacing**: Ensure elements breathe better without pushing CTA too far down
+
+- [ ] **Copywriting Overhaul (God Mode)**
+    - [ ] **Landing Page Headline**: Change "Stress" to "Crisis", "Disruptions" to "Catastrophe" (or similar high-impact words)
+    - [ ] **Landing Page Subhead**: Focus on "Unprotected" vs "Exposed". Make it personal.
+    - [ ] **CTA Button**: Change "Start Assessment" to "CHECK MY SURVIVAL SCORE" (High urgency)
+    - [ ] **Results Page Headline**: "One Crisis Away From An Empty Pantry" -> "Your Household Is At Critical Risk"
+    - [ ] **Results Page Body**: Agitate the pain of being dependent on a failing system.
+    - [ ] **Results Page CTA**: "Unlock Solution" -> "SECURE MY SUPPLY CHAIN NOW"
 
 - [ ] **Implementation**
-    - [ ] Port code to `QuizLanding.jsx`
+    - [ ] Port code to \`QuizLanding.jsx\`
     - [ ] Verify mobile responsiveness
