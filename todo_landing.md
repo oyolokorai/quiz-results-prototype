@@ -63,8 +63,11 @@
 - [x] **Legal Compliance**
     - [x] **Disclaimer**: Add text below authority logos: "Not affiliated with..."
 
-- [ ] **Copy Refinements**
-    - [ ] **Testimonial**: Generalize to remove specific "water storage" reference. Focus on "blind spots".
+- [x] **Copy Refinements**
+    - [x] **Testimonial**: Generalize to remove specific "water storage" reference. Focus on "blind spots".
+
+- [ ] **Final Polish**
+    - [ ] **Remove Warning**: Delete "High Traffic Warning" badge.
 
 - [ ] **Implementation**
     - [ ] Port code to \`QuizLanding.jsx\`

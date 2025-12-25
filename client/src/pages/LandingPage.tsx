@@ -69,13 +69,7 @@ export default function LandingPage() {
           {copy.subhead}
         </p>
 
-        {/* URGENCY BADGE */}
-        <div className="flex items-center justify-center gap-2 mb-3 animate-pulse">
-          <span className="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded border border-red-200 uppercase tracking-wider flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
-            High Traffic Warning
-          </span>
-        </div>
+
 
         {/* CTA BUTTON - Pulse Effect & Hypnotic */}
         <div className="relative group w-full md:w-auto px-2">
