@@ -47,13 +47,13 @@ export default function LandingPage() {
     <div className="min-h-screen bg-white font-sans text-gray-900 flex flex-col">
       
       {/* DYNAMIC BANNER - Replaced with Live Counter */}
-      <div className="bg-blue-50 border-b border-blue-100 text-blue-900 py-2 px-4 text-center text-xs md:text-sm font-bold tracking-wide shadow-sm">
-        <span className="flex items-center justify-center gap-2">
-          <span className="relative flex h-2 w-2">
+      <div className="bg-blue-50 border-b border-blue-100 text-blue-900 py-2 px-2 text-center text-[10px] md:text-sm font-bold tracking-wide shadow-sm">
+        <span className="flex items-center justify-center gap-1.5">
+          <span className="relative flex h-1.5 w-1.5 md:h-2 md:w-2 flex-shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-600"></span>
+            <span className="relative inline-flex rounded-full h-full w-full bg-green-600"></span>
           </span>
-          {count.toLocaleString()} people have taken this assessment in the last 30 days
+          <span>{count.toLocaleString()} people have taken this assessment in the last 30 days</span>
         </span>
       </div>
 
@@ -78,11 +78,11 @@ export default function LandingPage() {
         </div>
 
         {/* CTA BUTTON - Pulse Effect & Hypnotic */}
-        <div className="relative group w-full md:w-auto">
+        <div className="relative group w-full md:w-auto px-2">
           <div className="absolute -inset-1 bg-red-500 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
           <Button 
             onClick={() => window.location.href = "/quiz"}
-            className="relative w-full md:w-auto md:min-w-[400px] bg-red-600 hover:bg-red-700 text-white font-black text-2xl py-8 rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 mb-6 group animate-[pulse_3s_ease-in-out_infinite]"
+            className="relative w-full md:w-auto md:min-w-[400px] bg-red-600 hover:bg-red-700 text-white font-black text-lg md:text-2xl py-6 md:py-8 h-auto whitespace-normal leading-tight rounded-xl shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2 md:gap-3 mb-6 group animate-[pulse_3s_ease-in-out_infinite]"
           >
             TAP HERE TO CHECK YOUR SCORE 👆
           </Button>

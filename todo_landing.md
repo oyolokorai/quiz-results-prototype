@@ -49,11 +49,16 @@
     - [x] **Footer**: Build standard footer with Privacy, Terms, Contact links
     - [x] **Upload**: Ensure assets are in the correct public folder
 
-- [ ] **Exact Footer & Enhancements**
-    - [ ] **Fetch**: Get HTML/CSS of current homepage footer
-    - [ ] **Replicate**: Copy exact links, text, and layout to LandingPage.tsx
-    - [ ] **Pulse Effect**: Add CSS animation to CTA button
-    - [ ] **Urgency Badge**: Add "High Traffic" warning near CTA
+- [x] **Exact Footer & Enhancements**
+    - [x] **Fetch**: Get HTML/CSS of current homepage footer
+    - [x] **Replicate**: Copy exact links, text, and layout to LandingPage.tsx
+    - [x] **Pulse Effect**: Add CSS animation to CTA button
+    - [x] **Urgency Badge**: Add "High Traffic" warning near CTA
+
+- [ ] **Mobile Fixes**
+    - [ ] **CTA Button**: Fix text overflow (reduce font size, allow wrap)
+    - [ ] **Top Banner**: Reduce text size to prevent 3-line wrap
+    - [ ] **Spacing**: Tighten vertical spacing on mobile
 
 - [ ] **Implementation**
     - [ ] Port code to \`QuizLanding.jsx\`
